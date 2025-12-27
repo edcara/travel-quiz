@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tu escapada sorpresa ✨</title>
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="Un quiz para descubrir tu escapada perfecta." />
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">✨</div>
+        <div class="brand-text">
+          <div class="kicker">Fin de semana</div>
+          <div class="title">Tu escapada perfecta</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="ghost" id="btn-how" type="button" aria-label="Cómo funciona">¿Cómo funciona?</button>
+        <button class="ghost" id="btn-reset" type="button" aria-label="Reiniciar">Reiniciar</button>
+      </div>
+    </header>
+
+    <section class="card intro" id="screen-intro">
+      <h1>Hola Camiño! 👋🏻</h1>
+      <p>He preparado un pequeño quiz para encontrar tu regalo perfecto 🧩</p>
+      <p>En base a tus respuestas, descubriremos cuál es tu destino ideal para este año.</p>
+      <p>
+        Responde <strong>sin pensarlo demasiado</strong>.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">5 preguntas</span>
+        <span class="pill">1 minuto</span>
+        <span class="pill">Sorpresa final</span>
+      </div>
+
+      <button class="primary big" id="btn-start" type="button">Empezar</button>
+
+      <div class="hint">
+        Consejo: si estás en iPhone, puedes “Añadir a pantalla de inicio” para que parezca una app.
+      </div>
+    </section>
+
+    <section class="card quiz hidden" id="screen-quiz" aria-live="polite">
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="qhead">
+        <div class="qnum" id="qnum">Pregunta 1/5</div>
+        <div class="qtitle" id="qtitle">...</div>
+      </div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="nav">
+        <button class="ghost" id="btn-back" type="button">← Atrás</button>
+        <button class="ghost" id="btn-next" type="button">Siguiente →</button>
+      </div>
+    </section>
+
+    <section class="card result hidden" id="screen-result" aria-live="polite">
+      <div class="reveal">
+        <div class="sparkle" aria-hidden="true">✨</div>
+        <h2>Tu escapada perfecta es…</h2>
+        <div class="dest" id="dest-title">Destino</div>
+        <div class="subtitle" id="dest-subtitle">Subtítulo</div>
+      </div>
+
+      <div class="tiles" id="dest-tiles"></div>
+
+      <div class="cta-row">
+        <button class="ghost" id="btn-show-answers" type="button">Mostrar respuestas</button>
+        <button class="primary" id="btn-restart" type="button">Repetir quiz</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Hecho con ❤️ para un fin de semana inolvidable con la camiño.</span>
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <dialog class="modal" id="modal">
+    <div class="modal-inner">
+      <div class="modal-title">Cómo funciona</div>
+      <div class="modal-body">
+        <p>Responde a una serie de preguntas sencillas sobre <strong>qué tipo de escapada te apetece</strong>:
+          el entorno, el ritmo, el tipo de planes y la experiencia que más te atrae.</p>
+        <p>Elige la opción que más te apetezca <strong>ahora mismo</strong>. No hay respuestas buenas o malas.
+          Todas las opciones son <strong>en España</strong>.</p>
+        <p>Al final, el sistema eligirá el destino ideal en función de tus preferencias.</p>
+        <p class="small">Si hay empate, se desempatará en base a tus 2 últimas respuestas. Algunas ocasiones puede aparecer una pregunta extra para desempatar.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="btn-close-modal" type="button">Vale</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Show answers -->
+  <dialog class="modal" id="modal-answers">
+    <div class="modal-inner">
+      <div class="modal-title">Tus respuestas</div>
+      <div class="modal-body" id="answers-content">
+        <!-- Answers will be rendered here -->
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="btn-close-answers" type="button">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Tie-breaker question -->
+  <dialog class="modal" id="modal-tiebreaker">
+    <div class="modal-inner">
+      <div class="modal-title" id="tiebreaker-title">Para desempatar</div>
+      <div class="modal-body">
+        <div id="tiebreaker-answers" class="answers"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

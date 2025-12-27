@@ -1,0 +1,10 @@
+{
+  "name": "Tu escapada sorpresa",
+  "short_name": "Escapada",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#111827",
+  "description": "Un quiz para descubrir tu escapada perfecta por España.",
+  "icons": []
+}
